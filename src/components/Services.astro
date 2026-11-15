@@ -1,4 +1,6 @@
 ---
+import DeliveryDiff from "./DeliveryDiff.astro";
+
 // The loop from the business card, one step per term.
 const steps = [
   {
@@ -38,6 +40,10 @@ const steps = [
         How much time does my software spend out of order?
         Is the work my dev team is doing moving the business forward?
       </p>
+    </div>
+
+    <div class="mt-12">
+      <DeliveryDiff />
     </div>
 
     <dl class="mt-14 grid gap-x-12 sm:grid-cols-2">

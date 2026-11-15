@@ -1,0 +1,69 @@
+---
+// What changed between the 2024 and 2025 DORA reports, as a diff: AI use went
+// up and so did throughput, but instability is the line that didn't change.
+// Published research, not a client result.
+type Row = { kind: "same" | "del" | "add"; key: string; value: string; strong?: boolean };
+
+const rows: Row[] = [
+  { kind: "same", key: "source", value: "DORA 2024 → 2025" },
+  { kind: "del", key: "ai_adoption", value: "76% of developers" },
+  { kind: "add", key: "ai_adoption", value: "90% of developers" },
+  { kind: "del", key: "throughput", value: "down with AI" },
+  { kind: "add", key: "throughput", value: "up with AI" },
+  { kind: "same", key: "instability", value: "up with AI", strong: true },
+];
+
+// Pad keys so the values line up in a column, like a real config file.
+const width = Math.max(...rows.map((r) => r.key.length)) + 2;
+const marker = { same: " ", del: "-", add: "+" };
+---
+
+<figure class="grid gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-center">
+  <!-- Dark like an editor. Ember is too dark on green-deep, so the diff uses the
+       lighter red and olive from the Robur Ignis Dark theme. -->
+  <div class="self-start bg-green-deep text-paper">
+    <div class="flex items-baseline justify-between gap-4 border-b border-paper/15 px-4 py-2.5">
+      <span class="font-mono text-[0.8rem] text-paper">delivery.yml</span>
+      <span class="label text-paper/65">One year of AI</span>
+    </div>
+    <pre
+      class="overflow-x-auto py-3 font-mono text-[0.8rem] leading-7 sm:text-sm"
+      aria-label="DORA findings from 2024 to 2025. AI adoption rose from 76% to 90% of developers. Throughput went from down with AI to up with AI. Instability stayed up with AI."><code>{
+      rows.map((r) => {
+        const tone = r.kind === "del" ? "text-[#ec6a52]" : r.kind === "add" ? "text-[#b5c27f]" : "text-paper/65";
+        // Kept on one line: inside <pre>, stray whitespace would render.
+        const line = <><span aria-hidden="true" class={`inline-block w-6 select-none text-center ${tone}`}>{marker[r.kind]}</span>{`${r.key}:`.padEnd(width)}{r.value}</>;
+        if (r.kind === "del")
+          return <del class="diff-row bg-[#ec6a52]/15 text-paper no-underline">{line}</del>;
+        if (r.kind === "add")
+          return <ins class="diff-row bg-[#b5c27f]/15 text-paper no-underline">{line}</ins>;
+        return <span class={`diff-row ${r.strong ? "font-medium text-paper" : "text-paper/80"}`}>{line}</span>;
+      })
+    }</code></pre>
+  </div>
+
+  <!-- Red-pen margin note, centred beside the box on wide screens. -->
+  <figcaption>
+    <div class="flex gap-3">
+      <span aria-hidden="true" class="mt-[0.8em] hidden h-px w-5 shrink-0 bg-ember lg:block"></span>
+      <p class="font-display text-lg italic leading-snug text-ember">
+        AI sped teams up. It didn't stop them breaking things.
+      </p>
+    </div>
+    <p class="label mt-4 lg:pl-8">
+      From the
+      <a class="link" href="https://dora.dev/research/2024/dora-report/">2024</a>
+      and
+      <a class="link" href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf">2025</a>
+      DORA reports.
+    </p>
+  </figcaption>
+</figure>
+
+<style>
+  .diff-row {
+    display: block;
+    padding-right: 1rem;
+    white-space: pre;
+  }
+</style>
