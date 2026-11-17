@@ -26,6 +26,14 @@ export const site = {
   analyticsToken: import.meta.env.CF_ANALYTICS_TOKEN as string | undefined,
 };
 
+// Survey lead magnets, one per cost on the homepage. Leave a url empty until
+// that survey is live; its entry then shows without a link.
+export const surveys = {
+  burnout: { title: "Take the AI Burnout Risk Check", url: "" },
+  stability: { title: "Take the app stability check", url: "" },
+  value: { title: "Take the make it count check", url: "" },
+};
+
 export const nav = [
   { label: "How it works", href: "/#services" },
   { label: "About", href: "/#about" },

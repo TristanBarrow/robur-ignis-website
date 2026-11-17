@@ -1,0 +1,60 @@
+---
+import { surveys } from "../config";
+
+// The problems people arrive with, one per ad and survey. How it works
+// (Services) is the same loop for all of them.
+const costs = [
+  {
+    term: "People",
+    detail:
+      "Expectations went up because AI makes it easy. Your engineers pay for it in late nights, constant review and less pride in their work.",
+    survey: surveys.burnout,
+  },
+  {
+    term: "Stability",
+    detail:
+      "More releases, more incidents. The time AI saved goes into fixing what broke.",
+    survey: surveys.stability,
+  },
+  {
+    term: "Value",
+    detail:
+      "Your team writes far more code than it did two years ago. Revenue hasn't moved with it.",
+    survey: surveys.value,
+  },
+];
+---
+
+<section id="costs" class="scroll-mt-8 border-t border-rule py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="max-w-3xl">
+      <h2
+        class="font-display text-[clamp(1.9rem,3.6vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.015em]"
+      >
+        Where AI is costing you
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink-soft">
+        AI lets your team write more code than ever. For most teams it came
+        with a bill, and it usually lands in one of three places.
+      </p>
+    </div>
+
+    <dl class="mt-14 grid gap-x-12 md:grid-cols-3">
+      {
+        costs.map((c) => (
+          <div class="border-t border-green py-5">
+            <dt class="font-display text-xl font-medium text-green">{c.term}</dt>
+            <dd class="mt-2 max-w-md leading-relaxed text-ink-soft">{c.detail}</dd>
+            {c.survey.url && (
+              <dd class="mt-4">
+                <a href={c.survey.url} class="link font-semibold text-ember">
+                  {c.survey.title}
+                </a>
+              </dd>
+            )}
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
